@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لعبة ابتسامتي أمانة</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--sun:#ffd23f;--teal:#2fa7b8;--deep:#0d4a5a;--coral:#ff5d5d;--berry:#6b1738;--paper:#fffdf5}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sun);color:var(--deep);font:500 17px/1.5 "Baloo Bhaijaan 2",Tahoma,sans-serif;display:flex;flex-direction:column;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:48px;border-radius:24px;padding:6px 20px;background:var(--paper);touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--deep);outline-offset:3px}
+button:active{transform:translateY(3px)}
+h1,h2,p{margin:0}h1,h2{font-weight:800;line-height:1.15}
+.main{background:var(--coral);color:#3d0614;font-weight:800;font-size:20px;box-shadow:0 5px 0 #c93a3f}
+[hidden]{display:none!important}
+svg{display:block}
+@keyframes pop{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.7);opacity:0}}
+@keyframes wob{50%{transform:translateY(-5px) rotate(5deg)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(500deg)}}
+@keyframes inn{from{transform:scale(.5)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{display:flex;gap:10px;align-items:center;padding:10px 16px;flex:none}
+header h1{font-size:22px;margin-inline-end:auto}
+header button{padding:0;width:48px;height:48px;display:grid;place-items:center;flex:none}
+header svg{width:26px;height:26px}
+#stars{display:flex;gap:2px}#stars svg{width:30px;height:30px;fill:#fff3b8;stroke:#b98a00;stroke-width:1.5}#stars .on{fill:var(--coral);stroke:#8d1f2b}
+main{flex:1;min-height:0;position:relative}
+.scr{position:absolute;inset:0;padding:0 16px 14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.pic{flex:1;min-height:0;width:100%}.pic svg{width:100%;height:100%}
+</style>
+<header>
+<button id="back" aria-label="رجوع للرئيسية" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 12 4l9 8M6 10v10h12V10"/></svg></button>
+<h1 id="ttl">ابتسامتي أمانة</h1>
+<div id="stars" role="img" aria-label="النجوم"></div>
+</header>
+<main>
+
+<style>
+#home .menu{display:grid;gap:12px;width:100%;max-width:460px}
+#home .go{display:flex;align-items:center;gap:14px;padding:8px 14px;border-radius:28px;font-size:22px;font-weight:800;min-height:72px;text-align:start;box-shadow:0 5px 0 #d9a400}
+#home .go svg{width:56px;height:56px;flex:none}
+#home .sub{display:flex;gap:10px}#home .sub button{flex:1;background:#ffe894;font-size:16px}
+@media(min-width:640px) and (orientation:landscape){#home{flex-direction:row;padding-inline:4vw}#home .pic{height:100%}}
+</style>
+<section class="scr" id="home">
+<div class="pic" id="hp"></div>
+<div class="menu">
+<button class="go" data-go="brush"><svg viewBox="0 0 60 60"><g transform="rotate(-35 30 30)"><rect x="2" y="27" width="56" height="10" rx="5" fill="#ff5d5d"/><rect x="36" y="13" width="20" height="14" rx="3" fill="#bfeef2"/><path d="M41 13v14m5-14v14m5-14v14" stroke="#2fa7b8" stroke-width="2"/></g></svg>نفرّش أسنان فرّوس</button>
+<button class="go" data-go="food"><svg viewBox="0 0 200 200" id="mini"></svg>وش يحب السن؟</button>
+<button class="go" data-go="time"><svg viewBox="0 0 60 60"><circle cx="30" cy="33" r="23" fill="#2fa7b8"/><circle cx="30" cy="33" r="17" fill="#fffdf5"/><path d="M25 5h10M30 5v7M30 33V22m0 11 8 5" stroke="#0d4a5a" stroke-width="4.5" stroke-linecap="round"/></svg>نفرّش مع بعض</button>
+<div class="sub"><button id="new">طفل جديد</button><button id="tip">للمشرفين</button></div>
+</div></section>
+
+<style>
+.bar{width:100%;max-width:560px;height:26px;border-radius:13px;background:#fff3b8;overflow:hidden;flex:none;border:3px solid var(--deep)}
+.bar i{display:block;height:100%;width:0;background:var(--coral);transition:width .25s}
+.say{font-size:21px;font-weight:700;text-align:center;line-height:1.25;flex:none}
+#bp svg{touch-action:none;cursor:none}
+.germ{transform-box:fill-box;transform-origin:center;transition:transform .12s}
+.germ g{transform-box:fill-box;transform-origin:center;animation:wob 1.3s infinite}
+.bub{transform-box:fill-box;transform-origin:center;animation:pop .6s forwards}
+</style>
+<section class="scr" id="brush" hidden><p class="say">حرّك الفرشاة دواير صغيرة على الجراثيم</p><div class="bar" role="progressbar" aria-label="نظافة الأسنان"><i id="bb"></i></div><div class="pic" id="bp"></div></section>
+
+<style>
+#fp svg{max-height:340px;margin:auto}#fp{display:grid;place-items:center}#fp svg{animation:inn .3s}
+#fans{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:640px;flex:none}
+#fans button{border-radius:32px;font-size:20px;font-weight:800;padding:8px 4px;line-height:1.2;box-shadow:0 6px 0 #d9a400}
+#fans svg{height:min(31vh,270px);width:100%;margin:0 auto}
+#fname{font-size:34px;font-weight:800;line-height:1.1}
+@keyframes yay{30%{transform:scale(1.07) rotate(-3deg)}65%{transform:scale(1.07) rotate(3deg)}}@keyframes nah{25%,75%{transform:translateX(-9px)}50%{transform:translateX(9px)}}
+#fans button{transition:opacity .2s}#fans .ok{background:#fff;outline:6px solid var(--teal);animation:yay .6s}#fans .bad{opacity:.35;animation:nah .35s}
+/* شاشة الإجابة الصحيحة */
+@keyframes ck{from{stroke-dashoffset:80}to{stroke-dashoffset:0}}
+@keyframes bounce{0%{transform:scale(.4)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+#fok{position:absolute;inset:0;z-index:2;display:grid;place-items:center;padding:16px;background:rgba(13,74,90,.82);cursor:pointer}
+#fok .card{background:var(--paper);border-radius:36px;padding:22px 26px 20px;text-align:center;width:100%;max-width:460px;box-shadow:0 10px 0 #0a3642;animation:bounce .45s ease-out}
+#fok .ck{width:clamp(84px,16vh,124px);height:clamp(84px,16vh,124px);margin:0 auto}
+#fok .ck path{stroke-dasharray:80;animation:ck .4s .2s ease-out both}
+#fok h2{font-size:clamp(44px,9vh,64px);color:#1f7a3a;margin-top:2px}
+#fok .fi{width:clamp(80px,16vh,130px);height:clamp(80px,16vh,130px);margin:4px auto}
+#fok p{font-size:23px;font-weight:700;line-height:1.35}
+#fok small{display:block;margin-top:10px;font-size:15px;color:#5b7f88}
+#fok .bar{margin:12px auto 0;height:10px;border-width:0;background:#e3eef0}
+#fok .bar i{background:var(--teal);transition:none}
+</style>
+<section class="scr" id="food" hidden><div class="bar" role="progressbar" aria-label="التقدم"><i id="fb"></i></div><div class="pic" id="fp"></div><p id="fname"></p>
+<div id="fans"><button data-a="1"></button><button data-a="0"></button></div>
+<div id="fok" hidden role="status" aria-live="assertive"><div class="card">
+<svg class="ck" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#5fc65a"/><circle cx="50" cy="50" r="47" fill="none" stroke="#3f9c3c" stroke-width="5"/><path d="M27 52l16 16 31-34" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h2>صح! أحسنت</h2><div class="fi" id="fokp"></div><p id="fokt"></p><div class="bar"><i id="fokb"></i></div><small>اضغط عشان نكمّل</small></div></div>
+</section>
+
+<style>
+#time .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;flex:none}
+#clock{font-size:52px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;flex:none}
+.tooth{transition:opacity .3s}
+</style>
+<section class="scr" id="time" hidden><p class="say" id="tsay" aria-live="polite">جهّزوا الفرشاة، وقلّدوا فرّوس</p><div id="clock">٢:٠٠</div><div class="bar"><i id="tb"></i></div><div class="pic" id="tp"></div>
+<div class="row" id="tgo"><button class="main" data-t="120">دقيقتين كاملة</button><button data-t="40">تدريب ٤٠ ثانية</button></div><button id="tstop" hidden>وقّف</button></section>
+
+<style>
+#win{background:var(--deep);color:#fff;z-index:3;justify-content:center;text-align:center;overflow:hidden}
+#win h2{font-size:44px}#win p{font-size:21px;color:#fff;max-width:26em}#win .pic{max-height:52vh}
+#win b{position:absolute;top:-30px;width:14px;height:22px;border-radius:4px;animation:fall 3s linear forwards}
+#win p:empty{display:none}#win h2,#win p,#win .main{position:relative;z-index:2}#win .main{min-width:200px;margin-top:8px}
+@keyframes rise{from{transform:translateY(105vh) rotate(-5deg)}50%{rotate:6deg}to{transform:translateY(-115vh) rotate(5deg)}}
+@keyframes twk{50%{transform:scale(.4) rotate(40deg);opacity:.4}}
+#fun{position:absolute;inset:0}#fun svg{position:absolute}
+#fun .bal{width:clamp(64px,11vw,108px);animation:rise linear infinite both;cursor:pointer}#fun .bal *{pointer-events:auto}
+#fun .star{animation:twk 1.6s infinite;pointer-events:none}
+#win .pic{pointer-events:none;position:relative;z-index:1}
+</style>
+<section class="scr" id="win" hidden><div id="fun" aria-hidden="true"></div><div class="pic" id="wp"></div><h2 id="wh"></h2><p id="wt"></p><button class="main" id="wok">كمّل</button></section>
+</main>
+
+<style>
+dialog{border:0;border-radius:28px;background:var(--paper);color:var(--deep);max-width:min(560px,calc(100vw - 32px));max-height:86vh;overflow:auto;padding:24px;-webkit-user-select:text;user-select:text}
+dialog::backdrop{background:#0d4a5acc}dialog h2{font-size:28px;margin-bottom:8px}dialog h3{margin:14px 0 2px;font-size:19px}dialog ul{margin:0;padding-inline-start:20px}
+</style>
+<dialog id="dlg"><h2 tabindex="-1" autofocus style="outline:0">للمشرفين على الستيشن</h2>
+<p>كل طفل ياخذ تقريباً ٣ دقايق. اضغطوا «طفل جديد» قبل اللي بعده.</p>
+<h3>قبل اللعب</h3><ul><li>اللعبة بدون صوت، فاقروا الجمل للطفل وشجعوه.</li><li>امسحوا الشاشة بين كل طفل وطفل.</li></ul>
+<h3>الرسائل اللي نبي الطفل يطلع فيها</h3><ul><li>نفرّش مرتين في اليوم، وأهمها قبل النوم.</li><li>كل مرة دقيقتين، دواير صغيرة، ومن برا ومن جوا.</li><li>معجون فيه فلورايد بحجم حبة البازلاء لعمر ٣ إلى ٦ سنوات، ونتفله وما نبلعه.</li><li>شخص كبير يساعد الطفل في التفريش.</li><li>الحلا مو ممنوع، بس مو كل يوم، والأفضل مع الوجبة.</li></ul>
+<h3>لو الوقت ضيق</h3><ul><li>العبوا الأولى بس، أو خلوا المجموعة كلها تسوي «نفرّش مع بعض» تدريب ٤٠ ثانية.</li></ul>
+<p style="margin-top:16px"><button class="main" id="dx">تمام</button></p></dialog>
+
+<script>{
+const $=i=>document.getElementById(i),ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+let done={brush:0,food:0,time:0},cur='home';
+/* hippo */
+const T=[];for(let r=0;r<2;r++)for(let i=0;i<6;i++)T.push({x:175+i*90,y:r?682:478,r,z:r?(i<3?3:2):(i<3?0:1)});
+const face=(s,c='#0d4a5a')=>`<circle cx="-14" cy="-6" r="5" fill="${c}"/><circle cx="14" cy="-6" r="5" fill="${c}"/><path d="${s?'M-12 8Q0 22 12 8':'M-10 16Q0 6 10 16'}" fill="none" stroke="${c}" stroke-width="4.5" stroke-linecap="round"/>`;
+const tooth=(t,i,dirty)=>`<g class="tooth" data-i="${i}" transform="translate(${t.x} ${t.y})"><rect x="-41" y="-62" width="82" height="124" rx="28" fill="#d5e6ea"/><rect class="en" x="-41" y="-62" width="74" height="${t.r?124:116}" rx="28" fill="${dirty?'#f6e08a':'#fff'}"/><g class="f">${face(!dirty)}</g></g>`;
+const G=['#5fae3a','#a24bc4','#ef7d1a'];
+const germ=(t,i)=>`<g transform="translate(${t.x} ${t.y})"><g class="germ" data-g="${i}"><g><path d="M0-36 8-26 24-30 24-14 37-6 27 6 32 22 15 22 6 35-5 25-22 31-23 14-37 6-27-6-32-22-15-23Z" fill="${G[i%3]}" stroke="${G[i%3]}" stroke-width="8" stroke-linejoin="round"/><circle cx="-10" cy="-5" r="9" fill="#fff"/><circle cx="11" cy="-5" r="9" fill="#fff"/><circle cx="-8" cy="-4" r="4" fill="#222"/><circle cx="9" cy="-4" r="4" fill="#222"/><path d="M-11 13q5-7 11 0t11 0" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round"/></g></g></g>`;
+const BR=`<g id="br" pointer-events="none"><g transform="rotate(38)"><rect x="-48" y="-34" width="96" height="36" rx="9" fill="#e9fbfd"/><path d="M-32-32V0M-16-32V0M0-32V0M16-32V0M32-32V0" stroke="#79d3de" stroke-width="5"/><rect x="-56" y="0" width="330" height="30" rx="15" fill="#ff5d5d"/><rect x="-46" y="5" width="300" height="7" rx="3.5" fill="#ff9c97"/></g></g>`;
+let id=0;
+const hippo=(dirty,brush)=>{const c='c'+id++;return `<svg viewBox="0 0 800 850" role="img" aria-label="فرّوس، فرس نهر فاتح فمه"><clipPath id="${c}"><rect x="80" y="365" width="640" height="430" rx="125"/></clipPath>
+<ellipse cx="400" cy="834" rx="300" ry="15" fill="#d9a400"/>
+<g fill="#2fa7b8"><circle cx="185" cy="95" r="62"/><circle cx="615" cy="95" r="62"/></g><g fill="#ff9c97"><circle cx="185" cy="98" r="33"/><circle cx="615" cy="98" r="33"/></g>
+<path d="M400 40C560 40 650 120 664 240 760 290 790 400 780 580 772 760 640 836 400 836S28 760 20 580C10 400 40 290 136 240 150 120 240 40 400 40Z" fill="#2fa7b8"/>
+<path d="M664 240C760 290 790 400 780 580 772 760 640 836 400 836 620 800 735 720 735 560 735 400 720 310 664 240Z" fill="#23879a"/>
+<path d="M200 130Q250 70 340 66" fill="none" stroke="#7fd3dd" stroke-width="16" stroke-linecap="round"/>
+<g><ellipse cx="290" cy="178" rx="50" ry="56" fill="#fff"/><ellipse cx="510" cy="178" rx="50" ry="56" fill="#fff"/><circle cx="300" cy="190" r="29" fill="#0d4a5a"/><circle cx="500" cy="190" r="29" fill="#0d4a5a"/><circle cx="310" cy="178" r="10" fill="#fff"/><circle cx="510" cy="178" r="10" fill="#fff"/></g>
+<ellipse cx="335" cy="305" rx="24" ry="17" fill="#0d4a5a"/><ellipse cx="465" cy="305" rx="24" ry="17" fill="#0d4a5a"/><circle cx="150" cy="315" r="36" fill="#ff9c97"/><circle cx="650" cy="315" r="36" fill="#ff9c97"/>
+<g clip-path="url(#${c})"><rect x="80" y="365" width="640" height="430" fill="#6b1738"/><ellipse cx="400" cy="715" rx="215" ry="130" fill="#ff5d5d"/><path d="M400 610v110" stroke="#d63f4a" stroke-width="9" stroke-linecap="round"/><path d="M60 340H740V450Q400 420 60 450Z" fill="#ff8f94"/><path d="M60 820H740V712Q400 742 60 712Z" fill="#ff8f94"/></g>
+${T.map((t,i)=>tooth(t,i,dirty)).join('')}${dirty?T.map(germ).join(''):''}<g class="fx"></g>${brush?BR:''}</svg>`};
+$('hp').innerHTML=hippo(0);
+/* foods: n name, ok, t line, s drawing */
+const F=[
+{n:'تفاح',ok:1,t:'التفاح المقرمش يفرّح السن',s:'<path d="M100 62C70 40 26 56 28 106c2 46 38 78 72 64 34 14 70-18 72-64 2-50-42-66-72-44Z" fill="#e8343f"/><path d="M52 84q-10 20 0 42" stroke="#ff9c97" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M100 64q-2-24 10-38" stroke="#6b3b17" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M110 46q22-26 46-16-10 28-46 16Z" fill="#5fae3a"/>'},
+{n:'مصاصة حلاوة',ok:0,t:'الحلاوة تلصق بالسن، خلّها مرة بس',s:'<path d="M100 120v68" stroke="#fffdf5" stroke-width="13" stroke-linecap="round"/><circle cx="100" cy="74" r="60" fill="#ff5d9a"/><path d="M100 74c0-18 28-14 28 6 0 30-54 32-54-6 0-44 78-46 80 6" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>'},
+{n:'ماء',ok:1,t:'الماء يغسل الأسنان بعد الأكل',s:'<path d="M46 34h108l-14 142H60Z" fill="#e9fbfd" stroke="#0d4a5a" stroke-width="6" stroke-linejoin="round"/><path d="M52 76q24-14 48 0t48 0l-10 95H62Z" fill="#4cc3ee"/><path d="M74 96l5 52" stroke="#c8f1ff" stroke-width="9" stroke-linecap="round"/>'},
+{n:'مشروب غازي',ok:0,t:'الغازي فيه سكر كثير، مو كل يوم',s:'<rect x="54" y="30" width="92" height="148" rx="16" fill="#7b3fb5"/><path d="M54 78h92v52H54Z" fill="#ffd23f"/><circle cx="84" cy="104" r="11" fill="#fff"/><circle cx="110" cy="94" r="7" fill="#fff"/><circle cx="118" cy="114" r="9" fill="#fff"/><path d="M62 30h76l-7-12H69Z" fill="#c9d3d6"/><path d="M112 20 124-2" stroke="#ff5d5d" stroke-width="9" stroke-linecap="round"/>'},
+{n:'جزر',ok:1,t:'الجزر يقوّي الأسنان واللثة',s:'<path d="M66 60c24-22 62-14 68 16 4 24-52 78-92 106-8 4-14-2-11-10C40 128 50 76 66 60Z" fill="#f58220"/><path d="M74 88l24 14M58 118l20 12" stroke="#c75e0c" stroke-width="6" stroke-linecap="round"/><path d="M118 52q-12-30 6-42 10 16 4 38 14-26 38-18-4 24-36 32" fill="#5fae3a"/>'},
+{n:'دونات',ok:0,t:'الدونات حلوة، بس مو كل يوم',s:'<circle cx="100" cy="104" r="76" fill="#d99a52"/><path d="M100 30c44 0 74 32 72 72-2 18-16 10-24 20s-16 22-30 16-22 18-38 10-14-16-30-18-22-12-22-28c0-40 32-72 72-72Z" fill="#ff8fb8"/><circle cx="100" cy="102" r="24" fill="#ffd23f"/><path d="M62 68l12 7M128 58l-8 12M146 98l-14 2M56 106l13-4M98 46v12M112 140l5-11" stroke="#fff" stroke-width="7" stroke-linecap="round"/>'},
+{n:'حليب',ok:1,t:'الحليب يقوّي الأسنان',s:'<path d="M56 70 76 34h48l20 36v110H56Z" fill="#fffdf5" stroke="#0d4a5a" stroke-width="6" stroke-linejoin="round"/><path d="M56 70h88M76 34V20h48v14" fill="none" stroke="#0d4a5a" stroke-width="6" stroke-linejoin="round"/><path d="M59 116q20-16 41 0t41 0v61H59Z" fill="#4cc3ee"/><circle cx="100" cy="92" r="9" fill="#ff5d5d"/>'},
+{n:'شوكولاتة',ok:0,t:'الشوكولاتة مو كل يوم، والأفضل مع الوجبة',s:'<g transform="rotate(10 100 100)"><rect x="46" y="18" width="108" height="120" rx="10" fill="#6b3b17"/><path d="M100 22v90M50 58h100M50 94h100" stroke="#4a260c" stroke-width="7"/><path d="M42 106l18 12 20-12 20 12 20-12 20 12 18-12v68q0 10-10 10H52q-10 0-10-10Z" fill="#ff5d5d"/><path d="M60 146h80" stroke="#fff" stroke-width="10" stroke-linecap="round"/></g>'},
+{n:'جبن',ok:1,t:'الجبن يحمي الأسنان ويقوّيها',s:'<path d="M20 108 132 46q42 8 48 62Z" fill="#ffe27a"/><path d="M20 108h160v56H20Z" fill="#f7b92e"/><g fill="#d9930f"><circle cx="62" cy="138" r="14"/><circle cx="118" cy="128" r="10"/><circle cx="146" cy="148" r="11"/></g><path d="M20 108 132 46" stroke="#fff3b8" stroke-width="6" stroke-linecap="round"/>'},
+{n:'خيار',ok:1,t:'الخيار مقرمش ويفرّح السن',s:'<path d="M24 138C40 80 100 34 158 32c20 0 24 22 10 34-40 32-60 74-104 100-20 12-46-4-40-28Z" fill="#3f8f3a"/><circle cx="62" cy="138" r="37" fill="#d9f2b4" stroke="#3f8f3a" stroke-width="7"/><g fill="#8cc152"><circle cx="62" cy="118" r="5"/><circle cx="80" cy="132" r="5"/><circle cx="74" cy="153" r="5"/><circle cx="50" cy="153" r="5"/><circle cx="44" cy="132" r="5"/></g>'}];
+const fs=f=>`<svg viewBox="0 -6 200 206" width="100%" height="100%" role="img" aria-label="${f.n}">${f.s}</svg>`;
+$('mini').innerHTML=F[0].s;
+/* big single tooth */
+const big=h=>`<svg viewBox="-70 -75 140 160" aria-hidden="true"><path d="M0-58C24-76 64-66 60-22 58 12 46 22 42 60 39 82 22 80 18 58 14 34 8 30 0 30S-14 34-18 58C-22 80-39 82-42 60-46 22-58 12-60-22-64-66-24-76 0-58Z" fill="${h?'#fff':'#f6e08a'}" stroke="#0d4a5a" stroke-width="5"/><g transform="translate(0 -14) scale(1.5)">${face(h)}</g>${h?'<path d="m48-66 4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" fill="#ff5d5d"/>':''}</svg>`;
+const [yes,no]=$('fans').children;yes.innerHTML=big(1);no.innerHTML=big(0);yes.setAttribute('aria-label','السن يفرح');no.setAttribute('aria-label','السن يزعل');
+/* stars, nav */
+const draw=()=>$('stars').innerHTML=Object.values(done).map(d=>`<svg viewBox="0 0 24 24" class="${d?'on':''}"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg>`).join('');
+const N={home:'ابتسامتي أمانة',brush:'نفرّش أسنان فرّوس',food:'وش يحب السن؟',time:'نفرّش مع بعض'};
+const go=s=>{stop();$('win').hidden=true;cur=s;for(const k in N)$(k).hidden=k!==s;$('ttl').textContent=N[s];$('back').hidden=s==='home';draw();({brush:startB,food:startF,time:resetT}[s]||(()=>{}))()};
+const HAT='<path d="M400-100 492 62Q400 92 308 62Z" fill="#ff5d5d"/><path d="M365-38l70 0 26 44H340Z" fill="#ffd23f"/><path d="M300 64Q400 100 500 64" stroke="#fff" stroke-width="20" stroke-linecap="round" fill="none"/><circle cx="400" cy="-98" r="20" fill="#fff"/>';
+const party=()=>{const C=['#ff5d5d','#ffd23f','#ff8fb8','#5fc65a','#4cc3ee','#f58220'],R=Math.random;
+$('fun').innerHTML=Array.from({length:14},(_,i)=>`<svg viewBox="0 0 24 24" class="star" style="left:${R()*94}%;top:${R()*92}%;width:${18+R()*20}px;animation-delay:-${R()*1.6}s"><path d="m12 1 3.2 7.3 7.8.8-5.9 5.2 1.7 7.7L12 18l-6.8 4 1.7-7.7L1 9.1l7.8-.8z" fill="#ffd23f"/></svg>`).join('')+Array.from({length:12},(_,i)=>{const d=6+R()*4;return `<svg viewBox="0 0 100 200" class="bal" style="left:${(i*8.3+R()*3).toFixed(1)}%;top:${(R()*60).toFixed(0)}%;animation-duration:${d}s;animation-delay:-${(R()*d*.9).toFixed(1)}s"><path d="M50 116q-14 22 0 42t-4 40" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M50 4C78 4 94 26 94 52 94 82 68 108 50 110 32 108 6 82 6 52 6 26 22 4 50 4Z" fill="${C[i%6]}"/><path d="m50 108 9 12H41Z" fill="${C[i%6]}"/><path d="M24 46q2-20 18-26" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="7" stroke-linecap="round"/></svg>`}).join('');
+$('fun').querySelectorAll('.bal').forEach(b=>b.onpointerdown=()=>{b.innerHTML='<g class="bub"><path d="M50 20v20M50 80v20M14 60h20M66 60h20M24 34l14 14M62 72l14 14M76 34 62 48M38 72 24 86" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g>';setTimeout(()=>b.remove(),450)})};
+const win=(k,h,t)=>{done[k]=1;draw();const all=done.brush&&done.food&&done.time;$('wp').innerHTML=hippo(0).replace('0 0 800 850','0 -120 800 970').replace('<g class="fx">',HAT+'<g class="fx">');party();$('wh').textContent=all?'ابتسامتك تلمع!':h;$('wt').textContent=all?'جمعت كل النجوم. لا تنسى تفرّش الليلة قبل النوم':t;$('win').hidden=false;$('win').querySelectorAll('b').forEach(b=>b.remove());
+for(let i=0;i<36;i++){const b=document.createElement('b');b.style.cssText=`left:${Math.random()*100}%;background:${['#ffd23f','#ff5d5d','#fff','#ff9c97'][i%4]};animation-delay:${Math.random()*1.2}s`;$('win').append(b)}};
+$('wok').onclick=()=>go('home');$('back').onclick=()=>go('home');
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{go(b.dataset.go)});
+$('new').onclick=()=>{done={brush:0,food:0,time:0};draw()};
+$('tip').onclick=()=>$('dlg').showModal();$('dx').onclick=()=>$('dlg').close();
+/* 1 brush */
+let hp,sv,last,killed;
+const startB=()=>{$('bp').innerHTML=hippo(1,1);sv=$('bp').firstChild;hp=T.map(()=>1);killed=0;last=null;$('bb').style.width=0;mv({x:660,y:600});sv.onpointerdown=e=>{try{sv.setPointerCapture(e.pointerId)}catch{}last=pt(e);mv(last);scrub(last,25)};sv.onpointermove=e=>{const p=pt(e);mv(p);if(last&&(e.buttons||e.pointerType!=='mouse'))scrub(p,Math.hypot(p.x-last.x,p.y-last.y));last=p}};
+const pt=e=>{const m=sv.getScreenCTM().inverse();return new DOMPoint(e.clientX,e.clientY).matrixTransform(m)};
+const mv=p=>sv.querySelector('#br').setAttribute('transform',`translate(${p.x} ${p.y})`);
+const bubble=(s,x,y,r)=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',r);c.setAttribute('fill','#e9fbfd');c.setAttribute('class','bub');s.querySelector('.fx').append(c);setTimeout(()=>c.remove(),600)};
+let lb=0;
+const scrub=(p,d)=>{let hit=0;T.forEach((t,i)=>{if(hp[i]<=0||Math.abs(p.x-t.x)>62||Math.abs(p.y-t.y)>80)return;hit=1;hp[i]-=Math.min(d,60)/420;const g=sv.querySelector(`[data-g="${i}"]`);if(hp[i]<=0){g.parentNode.remove();killed++;const k=sv.querySelector(`.tooth[data-i="${i}"]`);k.querySelector('.en').setAttribute('fill','#fff');k.querySelector('.f').innerHTML=face(1);for(let j=0;j<7;j++)bubble(sv,t.x+Math.random()*90-45,t.y+Math.random()*100-50,12+Math.random()*14);$('bb').style.width=killed/12*100+'%';if(killed===12)setTimeout(()=>cur==='brush'&&win('brush','أسنان فرّوس نظيفة!','نفرّش مرتين في اليوم، الصبح وقبل النوم'),900)}else g.style.transform=`scale(${.45+hp[i]*.55})`});
+const n=performance.now();if(hit&&n-lb>90){lb=n;bubble(sv,p.x+Math.random()*60-30,p.y+Math.random()*60-30,8+Math.random()*10)}};
+/* 2 food */
+let Q,qi,ft,lock,okRaf=0;
+const OKMS=3000;
+const hideOk=()=>{cancelAnimationFrame(okRaf);okRaf=0;$('fok').hidden=true};
+const startF=()=>{clearTimeout(ft);hideOk();Q=[...F];for(let i=Q.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[Q[i],Q[j]]=[Q[j],Q[i]]}const a=Q.filter(f=>f.ok).slice(0,4),b=Q.filter(f=>!f.ok);Q=Q.filter(f=>a.includes(f)||b.includes(f));qi=0;showF()};
+const showF=()=>{const f=Q[qi];lock=0;$('fp').innerHTML=fs(f);$('fname').textContent=f.n;yes.className=no.className='';$('fb').style.width=qi/Q.length*100+'%'};
+const nextF=()=>{clearTimeout(ft);hideOk();if(cur!=='food')return;if(++qi<Q.length)showF();else win('food','عرفت وش يحب السن!','')};
+const showOk=f=>{$('fokp').innerHTML=fs(f);$('fokt').textContent=f.t;$('fokb').style.width='0';$('fok').hidden=false;
+const t0=performance.now(),tick=n=>{const p=Math.min(1,(n-t0)/OKMS);$('fokb').style.width=p*100+'%';if(p<1)okRaf=requestAnimationFrame(tick)};okRaf=requestAnimationFrame(tick);
+ft=setTimeout(nextF,OKMS)};
+$('fok').onclick=nextF;
+[yes,no].forEach(b=>b.onclick=()=>{if(lock)return;if(+b.dataset.a!==Q[qi].ok){b.className='bad';return}
+lock=1;const o=b===yes?no:yes;o.className='bad';b.className='ok';$('fb').style.width=(qi+1)/Q.length*100+'%';
+const f=Q[qi];ft=setTimeout(()=>{if(cur==='food')showOk(f)},450)});
+/* 3 timer */
+let raf=0,zone;
+const Z=['الأسنان اللي فوق، من هالجهة','نروح للجهة الثانية فوق','الحين ننزل تحت','آخر جهة! لا تنسون من جوا'];
+const fmt=s=>ar(Math.floor(s/60)+':'+String(s%60).padStart(2,'0'));
+const stop=()=>{cancelAnimationFrame(raf);raf=0;clearTimeout(ft);if(okRaf)hideOk()};
+const resetT=()=>{stop();$('tp').innerHTML=hippo(0,1);$('tp').querySelector('#br').setAttribute('transform','translate(640 600)');$('clock').textContent=fmt(120);$('tb').style.width=0;$('tsay').textContent='جهّزوا الفرشاة، وقلّدوا فرّوس';$('tgo').hidden=false;$('tstop').hidden=true};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const L=+b.dataset.t,s=$('tp').firstChild,br=s.querySelector('#br'),t0=performance.now();let sec=-1;zone=-1;$('tgo').hidden=true;$('tstop').hidden=false;
+const f=n=>{const e=Math.max(0,(n-t0)/1000);if(e>=L){stop();resetT();win('time','فرّشنا صح!','دقيقتين، مرتين في اليوم');return}
+const z=Math.min(3,Math.floor(e/L*4));if(z!==zone){zone=z;$('tsay').textContent=Z[z];s.querySelectorAll('.tooth').forEach((k,i)=>k.style.opacity=T[i].z===z?1:.35)}
+const x=Math.floor(e);if(x!==sec){sec=x;$('clock').textContent=fmt(L-x);$('tb').style.width=e/L*100+'%'}
+const m=T.filter(t=>t.z===z),cx=(m[0].x+m[2].x)/2+Math.sin(e*.9)*85;br.setAttribute('transform',`translate(${cx+Math.cos(e*7)*24} ${m[0].y+Math.sin(e*7)*24})`);
+if((n/160|0)!==lb){lb=n/160|0;bubble(s,cx+Math.random()*70-35,m[0].y+Math.random()*80-40,8+Math.random()*9)}
+raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)});
+$('tstop').onclick=()=>{resetT()};
+draw();
+}</script></body></html>
